@@ -3,7 +3,7 @@ chcp 65001 > nul
 cd /d "%~dp0"
 cls
 echo ===================================================
-echo    INSTALADOR Y CONFIGURADOR: PUBLICAR POWER GYM
+echo    INSTALADOR Y CONFIGURADOR: PUBLICADOR
 echo ===================================================
 
 :: 1. Crear entorno virtual si no existe
