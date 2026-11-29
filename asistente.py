@@ -1,4 +1,4 @@
-"""Asistente semi-manual: prepara anuncio + imagen y abre el grupo en TU navegador normal.
+"""Asistente semi-manual: prepara anuncio + imagen y abre el grupo en tu navegador.
 Tu solo pegas (Ctrl+V dos veces) y haces clic en Publicar."""
 import os
 import random
@@ -165,6 +165,11 @@ def ciclo():
         print("[i] Sin la libreria 'keyboard': usare ENTER para pasar de texto a imagen.")
         print("    Para el modo Ctrl+V doble instala:  pip install keyboard\n")
 
+    # Leer el nombre del negocio configurado dinámicamente
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    ruta_negocio = os.path.join(base_dir, "data", "negocio.txt")
+    nombre_negocio = open(ruta_negocio, encoding="utf-8").read().strip() if os.path.exists(ruta_negocio) else "tu negocio"
+
     hechos = 0
     for grupo in grupos:
         if hechos >= restantes:
@@ -178,8 +183,23 @@ def ciclo():
         print("=" * 60)
 
         copiar_texto(texto)
-        webbrowser.open(grupo["url"])
-        print("1. Se abrio el grupo. Asegurate de estar como PAGINA Power Gym.")
+        
+        # --- ABRIR CHROME CON EL PROFILE 9 ---
+        ruta_chrome = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
+        nombre_perfil = "Profile 9"
+
+        try:
+            subprocess.Popen([
+                ruta_chrome,
+                f"--profile-directory={nombre_perfil}",
+                grupo["url"]
+            ])
+        except Exception as e:
+            print(f"   [!] No se pudo abrir Chrome con el perfil: {e}")
+            webbrowser.open(grupo["url"])
+        # -------------------------------------
+
+        print(f"1. Se abrio el grupo. Asegurate de estar como PAGINA {nombre_negocio}.")
         print("2. Abre 'Escribe algo...', haz clic dentro del cuadro de texto.")
 
         hooks = ()
